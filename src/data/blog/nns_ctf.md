@@ -2,19 +2,19 @@
 author: vinjr
 pubDatetime: 2026-09-29T09:26:00+07:00
 modDatetime: 2026-09-29T09:26:00+07:00
-title: "NSS CTF 2026 CTF Write-ups"
+title: "NNS CTF 2026 CTF Write-ups"
 tags:
   - Cryptography
   - CTF
 featured: true
 draft: false
-description: "Write-ups for  interesting challenges in NSS CTF"
+description: "Write-ups for  interesting challenges in NNS CTF"
 ---
 
 ## Table of contents
 
 ## Introduction
-Some week ago, we participate in NSS CTF, the crypto category consist of various challenge which difficulty range from easy to hard, but overall I think those are fun and worth for writeup. 
+Some week ago, we participate in NNS CTF, the crypto category consist of various challenge which difficulty range from easy to hard, but overall I think those are fun and worth for writeup. 
 
 ## Crypto/Light Weight Encryption
 The [challenge file](/downloads/nns-ctf-2026/light_weight_encryption.py)
