@@ -68,7 +68,7 @@ $sk$ is an unkown 128 bits prime secret key,
 $r$ is an random 32 bits prime which bound the vector elements
 
 $$
-k = p . \text{sk}^{-1} \pmod{q0} 
+k = p . \text{sk}^{-1} \pmod{q} 
 $$
 
 
