@@ -2,7 +2,7 @@ export const SITE = {
   website: "https://longle0125.github.io/",// replace this with your deployed domain
   author: "vinjr",
   //profile: "https://satnaing.dev/",
-  desc: "A blog to achive and share my learning journey",
+  desc: "Notes on mathematics, cryptography, CTFs, and travel by vinjr.",
   title: "vinjr blog",
   ogImage: "vinjr-og.png",
   lightAndDarkMode: true,

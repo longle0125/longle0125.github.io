@@ -36,8 +36,8 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
       if (import.meta.env.DEV) {
         pageFindSearch.innerHTML = `
             <div class="bg-muted/75 rounded p-4 space-y-4 mb-4">
-              <p><strong>DEV mode Warning! </strong>You need to build the project at least once to see the search results during development.</p>
-              <code class="block bg-black text-white px-2 py-1 rounded">pnpm run build</code>
+              <p><strong>DEV mode Warning! </strong>You need to refresh the search index to see the search results during development.</p>
+              <code class="block bg-black text-white px-2 py-1 rounded">npm run build:fast &amp;&amp; npm run search:dev</code>
             </div>
           `;
       }

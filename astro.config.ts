@@ -1,5 +1,5 @@
 import { release } from "node:os";
-import { defineConfig, envField, fontProviders } from "astro/config";
+import { defineConfig, envField } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
@@ -15,8 +15,6 @@ import { SITE } from "./src/config";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
-import react from "@astrojs/react";
-
 // Windows drive mounts under WSL can miss file-change notifications.
 const usePolling =
   process.platform === "linux" &&
@@ -26,9 +24,11 @@ const usePolling =
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
-  integrations: [sitemap({
-    filter: page => SITE.showArchives || !page.endsWith("/archives"),
-  }), react()],
+  integrations: [
+    sitemap({
+      filter: page => SITE.showArchives || !page.endsWith("/archives"),
+    }),
+  ],
   markdown: {
     processor: unified({
       remarkPlugins: [
@@ -65,6 +65,8 @@ export default defineConfig({
     },
   },
   image: {
+    service: { entrypoint: "./src/utils/blogImages.ts" },
+    breakpoints: [480, 768, 1440],
     responsiveStyles: true,
     layout: "constrained",
   },
@@ -77,14 +79,4 @@ export default defineConfig({
       }),
     },
   },
-  fonts: [
-    {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
-      provider: fontProviders.google(),
-      fallbacks: ["sans-serif"],
-      weights: [300, 400, 500, 600, 700],
-      styles: ["normal", "italic"],
-    },
-  ],
 });

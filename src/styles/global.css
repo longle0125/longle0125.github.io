@@ -5,26 +5,32 @@
 
 :root,
 html[data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --muted: #e6e6e6;
-  --border: #ece9e9;
+  --background: #fcfbf8;
+  --foreground: #202d35;
+  --accent: #006960;
+  --heading: #294f82;
+  --math: #101d30;
+  --muted: #e4eeeb;
+  --border: #d9e2df;
 }
 
 html[data-theme="dark"] {
-  --background: #21233d;
-  --foreground: #f4f7f5;
-  --accent: #ff5256;
-  --muted: #4a4e86;
-  --border: #b12f32;
+  --background: #111b23;
+  --foreground: #e1e9eb;
+  --accent: #72dfc6;
+  --heading: #a6ceff;
+  --math: #f5f9ff;
+  --muted: #243641;
+  --border: #30434d;
 }
 
 @theme inline {
-  --font-app: var(--font-google-sans-code);
+  --font-app: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-heading: var(--heading);
   --color-muted: var(--muted);
   --color-border: var(--border);
 }
@@ -38,7 +44,12 @@ html[data-theme="dark"] {
   html {
     @apply overflow-y-scroll scroll-smooth;
   }
+  h1 {
+    @apply text-accent;
+  }
   body {
+    font-size: 1.125rem;
+    line-height: 1.6;
     @apply flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-background;
   }
   a,
@@ -56,11 +67,11 @@ html[data-theme="dark"] {
 }
 
 @utility app-layout {
-  @apply mx-auto w-full max-w-app px-4;
+  @apply mx-auto w-full max-w-app px-5;
 }
 
 .active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+  @apply text-accent underline decoration-2 underline-offset-8;
 }
 
 /* Source: https://piccalil.li/blog/a-more-modern-css-reset/ */

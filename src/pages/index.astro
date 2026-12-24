@@ -22,9 +22,12 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 <Layout>
   <Header />
   <main id="main-content" data-layout="index" class="app-layout">
-    <section id="hero" class:list={["pt-8 pb-6", "border-b border-border"]}>
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Hello!
+    <section
+      id="hero"
+      class:list={["pt-10 pb-8 sm:pt-16", "border-b border-border"]}
+    >
+      <h1 class="me-3 mb-4 inline-block text-4xl font-bold tracking-tight sm:text-5xl">
+        Hi, I’m Lê Hoàng Long.
       </h1>
       <a
         target="_blank"
@@ -41,62 +44,54 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
         <span class="sr-only">RSS Feed</span>
       </a>
 
-      <p>
-        I'm Lê Hoàng Long, currently a Computer Science student at Ho Chi Minh City University of Technology.
-        I like study Math and Cryptography. 
-      </p>
-      <p class="mt-2">
-        This blog is my personal space to document my learning journey, share CTF write-ups, and connect with like-minded enthusiasts in the cybersecurity field.
-        <!-- <LinkButton
-          class="underline decoration-dashed underline-offset-4 hover:text-accent"
-          href="https://github.com/satnaing/astro-paper#readme"
-        >
-          README
-        </LinkButton> for more info. -->
+      <p class="max-w-xl text-xl leading-relaxed text-foreground/85">
+        I study computer science at <strong>HCMUT</strong>. Here I share my
+        notes on mathematics and cryptography, CTF write-ups, and the occasional
+        travel story.
       </p>
       {
         // only display if at least one social link is enabled
         SOCIALS.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">Social Links:</div>
+          <div class="mt-5 flex items-center text-accent">
+            <div class="sr-only">Social Links:</div>
             <Socials />
           </div>
         )
       }
     </section>
 
-    {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-b border-border": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    {featuredPosts.length > 0 && (
+      <section
+        id="featured"
+        class:list={[
+          "pt-8 pb-3",
+          { "border-b border-border": recentPosts.length > 0 },
+        ]}
+      >
+        <h2 class="font-mono text-sm uppercase tracking-widest text-heading">
+          Featured
+        </h2>
+        <ul>
+          {featuredPosts.map(data => (
+            <Card variant="h3" {...data} />
+          ))}
+        </ul>
+      </section>
+    )}
 
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
-          <ul>
-            {recentPosts.map(
-              (data, index) =>
-                index < SITE.postPerIndex && <Card variant="h3" {...data} />
-            )}
-          </ul>
-        </section>
-      )
-    }
+    {recentPosts.length > 0 && (
+      <section id="recent-posts" class="pt-8 pb-3">
+        <h2 class="font-mono text-sm uppercase tracking-widest text-heading">
+          Recent Posts
+        </h2>
+        <ul>
+          {recentPosts.map(
+            (data, index) =>
+              index < SITE.postPerIndex && <Card variant="h3" {...data} />
+          )}
+        </ul>
+      </section>
+    )}
 
     <div class="my-8 text-center">
       <LinkButton href="/posts/">

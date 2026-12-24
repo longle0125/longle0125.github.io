@@ -6,7 +6,6 @@ import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import LinkButton from "./LinkButton.astro";
-import DinosaurLogo from "@/assets/dinosaur-svgrepo-com.svg";
 import { SITE } from "@/config";
 
 const { pathname } = Astro.url;
@@ -32,7 +31,7 @@ const isActive = (path: string) => {
 </a>
 
 <header
-  class="app-layout flex flex-col items-center justify-between sm:flex-row"
+  class="app-layout flex flex-col items-center justify-between text-heading sm:flex-row"
 >
   <div
     id="top-nav-wrap"
@@ -45,9 +44,8 @@ const isActive = (path: string) => {
   >
     <a
       href="/"
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap text-accent sm:static sm:my-auto sm:text-2xl sm:leading-none"
     >
-      <!-- <DinosaurLogo class="w-35 h-35 dark:invert" /> -->
       {SITE.title}
     </a>
     <nav

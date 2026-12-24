@@ -4,17 +4,33 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--heading);
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-quotes: var(--foreground);
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
 
-    h1,
+    h1 {
+      @apply mb-3 text-accent;
+    }
+
     h2,
     h3,
     h4,
+    h5,
+    h6,
     th {
-      @apply mb-3 text-foreground;
+      @apply mb-3 text-heading;
+    }
+
+    :is(h1, h2, h3, h4, h5, h6, th) strong {
+      color: inherit;
     }
 
     h3 {
-      @apply italic;
+      letter-spacing: -0.015em;
     }
 
     p,
@@ -28,7 +44,7 @@
     }
 
     a {
-      @apply wrap-break-word text-foreground decoration-dashed underline-offset-4 hover:text-accent focus-visible:no-underline;
+      @apply wrap-break-word text-accent decoration-accent/40 underline-offset-4 hover:text-accent focus-visible:no-underline;
     }
 
     ul {
@@ -44,7 +60,7 @@
     }
 
     img {
-      @apply mx-auto border border-border;
+      @apply mx-auto rounded-xl border border-border;
     }
 
     figcaption {
@@ -75,7 +91,7 @@
     }
 
     blockquote {
-      @apply border-s-accent/80 wrap-break-word opacity-80;
+      @apply border-s-accent/80 wrap-break-word;
     }
 
     details {
@@ -91,15 +107,48 @@
     }
   }
 
-    /* Katex text color */
-    .prose, .katex-display {
-    @apply text-foreground;
+  .app-prose :is(pre, table, .katex-display) {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .app-prose table {
+    display: block;
+  }
+
+  .app-prose .katex-display {
+    padding-block: 0.5rem;
+    overflow-y: hidden;
+  }
+
+  .app-prose .katex {
+    color: var(--math);
+    overflow-wrap: normal;
+  }
+
+  .app-prose a .katex {
+    color: inherit;
+  }
+
+  .app-prose :not(.katex-display) > .katex {
+    /* Leave room for glyphs that extend past the line box without
+       changing the spacing of the surrounding sentence. */
+    --gutter: 0.18em;
+    display: inline-block;
+    padding: 0.4em var(--gutter);
+    margin: -0.4em calc(-1 * var(--gutter));
+    max-width: calc(100% + 2 * var(--gutter));
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
+
+  @media screen {
+    #article > :is(.katex-display, p:has(.katex-display)) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 6rem;
     }
-
-  
-
-    /* .katex * { color: inherit; } */
-
+  }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
@@ -109,8 +158,6 @@
   html[data-theme="dark"] .astro-code {
     @apply bg-(--shiki-dark-bg) text-(--shiki-dark) [&_span]:text-(--shiki-dark);
   }
-
-
 
   /* Styles for Shiki transformers */
   /* https://shiki.style/packages/transformers */
@@ -128,4 +175,16 @@
       @apply rounded-sm border border-border px-0.5 py-px;
     }
   }
+}
+
+/* Override KaTeX's unlayered font and display defaults. */
+.app-prose .katex {
+  font-size: 1.1em;
+}
+
+/* Wrap between KaTeX groups. Keep indivisible groups such as matrices
+   wide enough that their left edge stays reachable when scrolling. */
+.app-prose .katex-display > .katex {
+  white-space: normal;
+  min-width: min-content;
 }

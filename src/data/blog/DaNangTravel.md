@@ -7,7 +7,7 @@ ogImage: ../../assets/images/da-nang-travel/20260918_101434.jpg
 tags:
   - Life
 featured: false
-draft: false
+draft: true
 description: "My first onsite CTF competiton"
 ---
 

@@ -32,57 +32,54 @@ import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
   </button>
 </div>
 
-<script is:inline data-astro-rerun>
-  /** Scrolls the document to the top when
-   * the "Back to Top" button is clicked. */
-  function backToTop() {
-    const rootElement = document.documentElement;
-    const btnContainer = document.querySelector("#btt-btn-container");
-    const backToTopBtn = document.querySelector("[data-button='back-to-top']");
-    const progressIndicator = document.querySelector("#progress-indicator");
+<div
+  id="reading-progress"
+  aria-hidden="true"
+  class="fixed inset-x-0 top-0 z-10 h-0.5 origin-left bg-accent"
+></div>
 
-    if (!rootElement || !btnContainer || !backToTopBtn || !progressIndicator)
-      return;
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const container = document.querySelector("#btt-btn-container");
+    const ring = document.querySelector<HTMLElement>("#progress-indicator");
+    const bar = document.querySelector<HTMLElement>("#reading-progress");
+    if (!container || !ring || !bar) return;
 
-    // Attach click event handler for back-to-top button
-    backToTopBtn.addEventListener("click", () => {
-      document.body.scrollTop = 0; // For Safari
-      document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-    });
-
-    // Handle button visibility according to scroll position
-    let lastVisible = null;
-    function handleScroll() {
-      const scrollTotal = rootElement.scrollHeight - rootElement.clientHeight;
-      const scrollTop = rootElement.scrollTop;
-      const scrollPercent = Math.floor((scrollTop / scrollTotal) * 100);
-
-      progressIndicator.style.setProperty(
-        "background-image",
-        `conic-gradient(var(--accent), var(--accent) ${scrollPercent}%, transparent ${scrollPercent}%)`
-      );
-
-      const isVisible = scrollTop / scrollTotal > 0.3;
-
-      if (isVisible !== lastVisible) {
-        btnContainer.classList.toggle("opacity-100", isVisible);
-        btnContainer.classList.toggle("translate-y-0", isVisible);
-        btnContainer.classList.toggle("opacity-0", !isVisible);
-        btnContainer.classList.toggle("translate-y-14", !isVisible);
-        lastVisible = isVisible;
-      }
-    }
-
-    let ticking = false;
-    document.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
-  }
-  backToTop();
+    container
+      .querySelector("button")
+      ?.addEventListener("click", () => window.scrollTo(0, 0));
+    const root = document.documentElement;
+    let frame = 0;
+    let lastPercent = -1;
+    const update = () => {
+      frame = 0;
+      const total = root.scrollHeight - root.clientHeight;
+      const progress =
+        total > 0 ? Math.max(0, Math.min(1, root.scrollTop / total)) : 0;
+      bar.style.scale = progress + " 1";
+      const percent = Math.floor(progress * 100);
+      if (percent === lastPercent) return;
+      lastPercent = percent;
+      ring.style.backgroundImage = `conic-gradient(var(--accent) ${percent}%, transparent 0)`;
+      container.classList.toggle("opacity-0", percent < 30);
+      container.classList.toggle("translate-y-14", percent < 30);
+      container.toggleAttribute("inert", percent < 30);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(document.body);
+    document.addEventListener("scroll", schedule, { passive: true });
+    update();
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        document.removeEventListener("scroll", schedule);
+        resize.disconnect();
+        cancelAnimationFrame(frame);
+      },
+      { once: true }
+    );
+  });
 </script>
